@@ -1,0 +1,17 @@
+https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-agent-extension-manually-register-single-vm?view=azuresql&tabs=azure-powershell
+
+Key for standard - FG86G-CHH2T-CB7NJ-XT7D2-V8V4X
+key for don't know but use - PMBDC-FXVM3-T777P-N4FY8-PKFF4
+
+ for the satndard convert command here key and instancename needed
+ D:\setup.exe /q /ACTION=EditionUpgrade /INSTANCENAME=MSSQLSERVER /PID=PMBDC-FXVM3-T777P-N4FY8-PKFF4 /IACCEPTSQLSERVERLICENSETERMS
+
+ Restart-Service -Name MSSQLSERVER -Force
+
+ Invoke-Sqlcmd -Query "SELECT SERVERPROPERTY('Edition')"
+
+ in azure 
+ Update-AzSqlVM -Name "HYD-MFG-CHR-RES01" `
+               -ResourceGroupName "CHROMELEON_MFG" `
+               -Sku Standard `
+               -LicenseType PAYG
